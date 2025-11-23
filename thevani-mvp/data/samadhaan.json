@@ -1,0 +1,57 @@
+{
+  "ABC Components Pvt Ltd": {
+    "pending_cases": 0,
+    "severity": "NONE"
+  },
+  "XYZ Retail Hub": {
+    "pending_cases": 3,
+    "severity": "HIGH"
+  }
+  ,
+  "Bengaluru Precision Components Pvt Ltd": {
+    "pending_cases": 1,
+    "severity": "LOW"
+  },
+  "Mysore Agro Traders": {
+    "pending_cases": 2,
+    "severity": "MEDIUM"
+  },
+  "Mangalore Electronics LLP": {
+    "pending_cases": 0,
+    "severity": "NONE"
+  },
+  "Hubli Steel Works": {
+    "pending_cases": 4,
+    "severity": "HIGH"
+  },
+  "Karnataka Textiles Pvt Ltd": {
+    "pending_cases": 0,
+    "severity": "NONE"
+  }
+  ,
+  "Greenfield Engineering Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Sunrise Chemicals Ltd": { "pending_cases": 1, "severity": "LOW" },
+  "Nexa Logistics Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Orchid Textiles Pvt Ltd": { "pending_cases": 2, "severity": "MEDIUM" },
+  "Aster Foods Pvt Ltd": { "pending_cases": 1, "severity": "LOW" },
+  "Vertex Solutions Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Trident Manufacturing Pvt Ltd": { "pending_cases": 2, "severity": "MEDIUM" },
+  "Crescent Pharma Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Aurora Paper Mills Pvt Ltd": { "pending_cases": 1, "severity": "LOW" },
+  "Summit Auto Parts Pvt Ltd": { "pending_cases": 1, "severity": "LOW" },
+  "Prime Packaging Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Omega Electronics Pvt Ltd": { "pending_cases": 3, "severity": "HIGH" },
+  "Pioneer Agro Pvt Ltd": { "pending_cases": 1, "severity": "LOW" },
+  "Harbour Construction Pvt Ltd": { "pending_cases": 2, "severity": "MEDIUM" },
+  "Beacon Plastics Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Quartz Ceramics Pvt Ltd": { "pending_cases": 1, "severity": "LOW" },
+  "Atlas Bearings Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Lumen Solar Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Maple Furniture Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Brookstone Retail Pvt Ltd": { "pending_cases": 1, "severity": "LOW" },
+  "Vantage IT Solutions Pvt Ltd": { "pending_cases": 0, "severity": "NONE" },
+  "Riverside Foods Pvt Ltd": { "pending_cases": 1, "severity": "LOW" },
+  "Equinox Textiles Pvt Ltd": { "pending_cases": 2, "severity": "MEDIUM" },
+  "Solace Healthcare Pvt Ltd": { "pending_cases": 0, "severity": "NONE" }
+}
+

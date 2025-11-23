@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THEVANI-MVP | Invoice Verification System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .results-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .result-card h3 {
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .validation-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .validation-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .validation-item p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+
+        .trust-score-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .trust-score-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .decision-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .decision-approved {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .decision-conditional {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .decision-rejected {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .error-message {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+            margin-top: 20px;
+        }
+
+        .success-message {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            margin-top: 20px;
+        }
+
+        .test-data {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .test-button {
+            padding: 10px;
+            background: #f5f5f5;
+            color: #667eea;
+            border: 2px solid #667eea;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .test-button:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .detail-value {
+            color: #666;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid,
+            .results-section {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏦 THEVANI-MVP</h1>
+            <p class="subtitle">Invoice Verification & Buyer Trust Scoring System</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Input Form -->
+            <div class="card">
+                <h2>📝 Invoice Submission</h2>
+                <form id="invoiceForm">
+                    <div class="form-group">
+                        <label for="sellerGstin">Seller GSTIN *</label>
+                        <input type="text" id="sellerGstin" name="sellerGstin" 
+                               placeholder="29SELLER123456Z0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyerGstin">Buyer GSTIN *</label>
+                        <input type="text" id="buyerGstin" name="buyerGstin" 
+                               placeholder="29ABCDE1234F1Z5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyerName">Buyer Name *</label>
+                        <input type="text" id="buyerName" name="buyerName" 
+                               placeholder="ABC Components Pvt Ltd" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="poNumber">PO Number *</label>
+                        <input type="text" id="poNumber" name="poNumber" 
+                               placeholder="PO123" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="invoiceDate">Invoice Date *</label>
+                        <input type="date" id="invoiceDate" name="invoiceDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seasonalityRisk">Buyer Seasonality Risk (0-100) *</label>
+                        <input type="number" id="seasonalityRisk" name="seasonalityRisk" 
+                               min="0" max="100" value="40" required>
+                    </div>
+
+                    <button type="submit" id="submitBtn">
+                        <span id="btnText">Verify Invoice</span>
+                    </button>
+
+                    <div class="test-data">
+                        <button type="button" class="test-button" id="testGood">Good Buyer (APPROVED)</button>
+                        <button type="button" class="test-button" id="testBad">High Risk (REJECTED)</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Quick Info -->
+            <div class="card">
+                <h2>ℹ️ System Info</h2>
+                <div style="margin-top: 20px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Available Test Data:</h3>
+                    
+                    <div class="validation-item">
+                        <h4>Good Buyer:</h4>
+                        <p><strong>GSTIN:</strong> 29ABCDE1234F1Z5</p>
+                        <p><strong>Name:</strong> ABC Components Pvt Ltd</p>
+                        <p><strong>On-time %:</strong> 78%</p>
+                        <p><strong>Disputes:</strong> None</p>
+                    </div>
+
+                    <div class="validation-item">
+                        <h4>High-Risk Buyer:</h4>
+                        <p><strong>GSTIN:</strong> 29XYZ9876K2L8</p>
+                        <p><strong>Name:</strong> XYZ Retail Hub</p>
+                        <p><strong>On-time %:</strong> 52%</p>
+                        <p><strong>Disputes:</strong> 3 (HIGH)</p>
+                    </div>
+
+                    <div class="validation-item">
+                        <h4>Good PO:</h4>
+                        <p><strong>PO Number:</strong> PO123</p>
+                        <p><strong>Matched:</strong> Yes</p>
+                    </div>
+
+                    <div class="validation-item">
+                        <h4>Bad PO:</h4>
+                        <p><strong>PO Number:</strong> PO500</p>
+                        <p><strong>Matched:</strong> No</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="hidden">
+            <div class="results-section">
+                <!-- Trust Score Result -->
+                <div class="result-card">
+                    <h3>✨ Trust Index Score</h3>
+                    <div id="trustScoreResult"></div>
+                </div>
+
+                <!-- Validation Details -->
+                <div class="result-card">
+                    <h3>🔍 Validation Details</h3>
+                    <div id="validationResult"></div>
+                </div>
+            </div>
+
+            <div class="result-card" style="margin-top: 30px;">
+                <h3>📊 Full Response</h3>
+                <pre id="fullResponse" style="background: #f5f5f5; padding: 15px; border-radius: 8px; overflow-x: auto;"></pre>
+                <button onclick="location.reload()" style="margin-top: 20px;">Test Another Invoice</button>
+            </div>
+        </div>
+
+        <div id="errorSection" class="hidden"></div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000';
+
+        // Set today's date as default
+        document.getElementById('invoiceDate').valueAsDate = new Date();
+
+        // Test data
+        const testDataGood = {
+            sellerGstin: '29SELLER123456Z0',
+            buyerGstin: '29ABCDE1234F1Z5',
+            buyerName: 'ABC Components Pvt Ltd',
+            poNumber: 'PO123',
+            invoiceDate: new Date().toISOString().split('T')[0],
+            seasonalityRisk: 30
+        };
+
+        const testDataBad = {
+            sellerGstin: '29SELLER123456Z0',
+            buyerGstin: '29XYZ9876K2L8',
+            buyerName: 'XYZ Retail Hub',
+            poNumber: 'PO500',
+            invoiceDate: new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            seasonalityRisk: 70
+        };
+
+        function fillForm(data) {
+            document.getElementById('sellerGstin').value = data.sellerGstin;
+            document.getElementById('buyerGstin').value = data.buyerGstin;
+            document.getElementById('buyerName').value = data.buyerName;
+            document.getElementById('poNumber').value = data.poNumber;
+            document.getElementById('invoiceDate').value = data.invoiceDate;
+            document.getElementById('seasonalityRisk').value = data.seasonalityRisk;
+        }
+
+        document.getElementById('testGood').addEventListener('click', (e) => {
+            e.preventDefault();
+            fillForm(testDataGood);
+            document.getElementById('invoiceForm').dispatchEvent(new Event('submit'));
+        });
+
+        document.getElementById('testBad').addEventListener('click', (e) => {
+            e.preventDefault();
+            fillForm(testDataBad);
+            document.getElementById('invoiceForm').dispatchEvent(new Event('submit'));
+        });
+
+        // Form submission
+        document.getElementById('invoiceForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                seller_gstin: document.getElementById('sellerGstin').value,
+                buyer_gstin: document.getElementById('buyerGstin').value,
+                buyer_name: document.getElementById('buyerName').value,
+                po_number: document.getElementById('poNumber').value,
+                invoice_date: document.getElementById('invoiceDate').value,
+                buyer_seasonality_risk: parseInt(document.getElementById('seasonalityRisk').value)
+            };
+
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            submitBtn.disabled = true;
+            btnText.innerHTML = '<span class="loading"></span>Processing...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/verify-invoice`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                displayResults(result);
+                document.getElementById('resultsSection').classList.remove('hidden');
+                document.getElementById('errorSection').classList.add('hidden');
+
+                // Scroll to results
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+
+            } catch (error) {
+                console.error('Error:', error);
+                showError(error.message);
+                document.getElementById('resultsSection').classList.add('hidden');
+                document.getElementById('errorSection').classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                btnText.textContent = 'Verify Invoice';
+            }
+        });
+
+        function displayResults(data) {
+            const trustIndex = data.trustIndex;
+            const validation = data.validation;
+
+            // Trust Score Display
+            const decisionClass = {
+                'APPROVED': 'decision-approved',
+                'CONDITIONAL': 'decision-conditional',
+                'REJECTED': 'decision-rejected'
+            }[trustIndex.decision];
+
+            const trustScoreHTML = `
+                <div class="trust-score-box">
+                    <div>Trust Score</div>
+                    <div class="trust-score-number">${trustIndex.trust_score}</div>
+                    <div>/100</div>
+                    <div class="decision-badge ${decisionClass}">${trustIndex.decision}</div>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value">${trustIndex.decision === 'APPROVED' ? '✅ Approved' : trustIndex.decision === 'CONDITIONAL' ? '⚠️ Review Required' : '❌ Rejected'}</span>
+                </div>
+            `;
+
+            document.getElementById('trustScoreResult').innerHTML = trustScoreHTML;
+
+            // Validation Details
+            const validationHTML = `
+                <div class="detail-item">
+                    <span class="detail-label">Buyer Name:</span>
+                    <span class="detail-value">${validation.buyer_name}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Invoice Age:</span>
+                    <span class="detail-value">${validation.invoice_age_days} days</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Seasonality Risk:</span>
+                    <span class="detail-value">${validation.buyer_seasonality_risk}%</span>
+                </div>
+                <h4 style="margin-top: 20px; margin-bottom: 10px; color: #333;">GST Status:</h4>
+                <div class="detail-item">
+                    <span class="detail-label">Active:</span>
+                    <span class="detail-value">${validation.gst.active ? '✅ Yes' : '❌ No'}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Invoice Match:</span>
+                    <span class="detail-value">${validation.gst.invoice_match ? '✅ Yes' : '❌ No'}</span>
+                </div>
+                <h4 style="margin-top: 20px; margin-bottom: 10px; color: #333;">PO Status:</h4>
+                <div class="detail-item">
+                    <span class="detail-label">GRN Matched:</span>
+                    <span class="detail-value">${validation.po.matched ? '✅ Yes' : '❌ No'}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">GRN Number:</span>
+                    <span class="detail-value">${validation.po.grn_number || 'N/A'}</span>
+                </div>
+                <h4 style="margin-top: 20px; margin-bottom: 10px; color: #333;">Disputes:</h4>
+                <div class="detail-item">
+                    <span class="detail-label">Pending Cases:</span>
+                    <span class="detail-value">${validation.samadhaan.pending_cases}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Severity:</span>
+                    <span class="detail-value">${validation.samadhaan.severity}</span>
+                </div>
+            `;
+
+            document.getElementById('validationResult').innerHTML = validationHTML;
+
+            // Full Response
+            document.getElementById('fullResponse').textContent = JSON.stringify(data, null, 2);
+        }
+
+        function showError(message) {
+            const errorHTML = `
+                <div class="error-message">
+                    <strong>❌ Error:</strong> ${message}
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Make sure the backend server is running on port 5000.</p>
+                </div>
+            `;
+            document.getElementById('errorSection').innerHTML = errorHTML;
+        }
+    </script>
+</body>
+</html>

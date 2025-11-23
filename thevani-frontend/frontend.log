@@ -1,0 +1,20 @@
+nohup: ignoring input
+THEVANI Frontend running on http://localhost:3000
+Backend should be running on http://localhost:5000
+node:fs:2729
+      const stats = binding.lstat(baseLong, true, undefined, true /* throwIfNoEntry */);
+                            ^
+
+Error: ENOENT: no such file or directory, lstat '/home/skirataar/ThevaniTurst/thevani-frontend/favicon.ico'
+    at Object.realpathSync (node:fs:2729:29)
+    at Server.<anonymous> (/home/skirataar/ThevaniTurst/thevani-frontend/server.js:25:11)
+    at Server.emit (node:events:524:28)
+    at parserOnIncoming (node:_http_server:1141:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:118:17) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: '/home/skirataar/ThevaniTurst/thevani-frontend/favicon.ico'
+}
+
+Node.js v20.19.5

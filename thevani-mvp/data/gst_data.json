@@ -1,0 +1,195 @@
+{
+  "29ABCDE1234F1Z5": {
+    "business_name": "ABC Components Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-15",
+    "invoice_match": true
+  },
+  "29XYZ9876K2L8": {
+    "business_name": "XYZ Retail Hub",
+    "active": true,
+    "last_filed": "2024-09-02",
+    "invoice_match": false
+  },
+
+  "29BENGP1234C1Z2": {
+    "business_name": "Bengaluru Precision Components Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-11-05",
+    "invoice_match": true
+  },
+
+  "29MYSOR5678D1Z3": {
+    "business_name": "Mysore Agro Traders",
+    "active": true,
+    "last_filed": "2024-08-20",
+    "invoice_match": true
+  },
+
+  "29MANGL9012E1Z4": {
+    "business_name": "Mangalore Electronics LLP",
+    "active": true,
+    "last_filed": "2024-07-12",
+    "invoice_match": false
+  },
+
+  "29HUBLI3456F1Z5": {
+    "business_name": "Hubli Steel Works",
+    "active": false,
+    "last_filed": "2023-12-30",
+    "invoice_match": false
+  },
+
+  "29KARNT7890G1Z6": {
+    "business_name": "Karnataka Textiles Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-01",
+    "invoice_match": true
+  }
+  ,
+  "29CMP001234A1Z9": {
+    "business_name": "Greenfield Engineering Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-20",
+    "invoice_match": true
+  },
+  "29CMP002345B1Z8": {
+    "business_name": "Sunrise Chemicals Ltd",
+    "active": true,
+    "last_filed": "2024-09-18",
+    "invoice_match": true
+  },
+  "29CMP003456C1Z7": {
+    "business_name": "Nexa Logistics Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-11-01",
+    "invoice_match": true
+  },
+  "29CMP004567D1Z6": {
+    "business_name": "Orchid Textiles Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-08-30",
+    "invoice_match": false
+  },
+  "29CMP005678E1Z5": {
+    "business_name": "Aster Foods Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-07-22",
+    "invoice_match": true
+  },
+  "29CMP006789F1Z4": {
+    "business_name": "Vertex Solutions Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-11",
+    "invoice_match": true
+  },
+  "29CMP007890G1Z3": {
+    "business_name": "Trident Manufacturing Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-06-15",
+    "invoice_match": false
+  },
+  "29CMP008901H1Z2": {
+    "business_name": "Crescent Pharma Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-09-05",
+    "invoice_match": true
+  },
+  "29CMP009012J1Z1": {
+    "business_name": "Aurora Paper Mills Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-02",
+    "invoice_match": true
+  },
+  "29CMP010123K1Z0": {
+    "business_name": "Summit Auto Parts Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-08-14",
+    "invoice_match": false
+  },
+  "29CMP011234L1Z9": {
+    "business_name": "Prime Packaging Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-11-03",
+    "invoice_match": true
+  },
+  "29CMP012345M1Z8": {
+    "business_name": "Omega Electronics Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-07-29",
+    "invoice_match": false
+  },
+  "29CMP013456N1Z7": {
+    "business_name": "Pioneer Agro Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-09-12",
+    "invoice_match": true
+  },
+  "29CMP014567P1Z6": {
+    "business_name": "Harbour Construction Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-05-30",
+    "invoice_match": true
+  },
+  "29CMP015678Q1Z5": {
+    "business_name": "Beacon Plastics Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-08",
+    "invoice_match": true
+  },
+  "29CMP016789R1Z4": {
+    "business_name": "Quartz Ceramics Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-08-01",
+    "invoice_match": false
+  },
+  "29CMP017890S1Z3": {
+    "business_name": "Atlas Bearings Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-09-22",
+    "invoice_match": true
+  },
+  "29CMP018901T1Z2": {
+    "business_name": "Lumen Solar Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-19",
+    "invoice_match": true
+  },
+  "29CMP019012U1Z1": {
+    "business_name": "Maple Furniture Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-06-04",
+    "invoice_match": true
+  },
+  "29CMP020123V1Z0": {
+    "business_name": "Brookstone Retail Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-11-07",
+    "invoice_match": true
+  },
+  "29CMP021234W1Z9": {
+    "business_name": "Vantage IT Solutions Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-21",
+    "invoice_match": true
+  },
+  "29CMP022345X1Z8": {
+    "business_name": "Riverside Foods Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-08-18",
+    "invoice_match": true
+  },
+  "29CMP023456Y1Z7": {
+    "business_name": "Equinox Textiles Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-09-30",
+    "invoice_match": false
+  },
+  "29CMP024567Z1Z6": {
+    "business_name": "Solace Healthcare Pvt Ltd",
+    "active": true,
+    "last_filed": "2024-10-28",
+    "invoice_match": true
+  }
+}
+

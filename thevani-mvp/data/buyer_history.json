@@ -1,0 +1,160 @@
+{
+  "ABC Components Pvt Ltd": {
+    "avg_payment_days": 42,
+    "on_time_percentage": 78,
+    "delayed_percentage": 22
+  },
+  "XYZ Retail Hub": {
+    "avg_payment_days": 65,
+    "on_time_percentage": 52,
+    "delayed_percentage": 48
+  }
+  ,
+  "Bengaluru Precision Components Pvt Ltd": {
+    "avg_payment_days": 34,
+    "on_time_percentage": 85,
+    "delayed_percentage": 15
+  },
+  "Mysore Agro Traders": {
+    "avg_payment_days": 50,
+    "on_time_percentage": 72,
+    "delayed_percentage": 28
+  },
+  "Mangalore Electronics LLP": {
+    "avg_payment_days": 60,
+    "on_time_percentage": 58,
+    "delayed_percentage": 42
+  },
+  "Hubli Steel Works": {
+    "avg_payment_days": 95,
+    "on_time_percentage": 40,
+    "delayed_percentage": 60
+  },
+  "Karnataka Textiles Pvt Ltd": {
+    "avg_payment_days": 38,
+    "on_time_percentage": 81,
+    "delayed_percentage": 19
+  }
+  ,
+  "Greenfield Engineering Pvt Ltd": {
+    "avg_payment_days": 36,
+    "on_time_percentage": 82,
+    "delayed_percentage": 18
+  },
+  "Sunrise Chemicals Ltd": {
+    "avg_payment_days": 45,
+    "on_time_percentage": 74,
+    "delayed_percentage": 26
+  },
+  "Nexa Logistics Pvt Ltd": {
+    "avg_payment_days": 28,
+    "on_time_percentage": 88,
+    "delayed_percentage": 12
+  },
+  "Orchid Textiles Pvt Ltd": {
+    "avg_payment_days": 52,
+    "on_time_percentage": 68,
+    "delayed_percentage": 32
+  },
+  "Aster Foods Pvt Ltd": {
+    "avg_payment_days": 40,
+    "on_time_percentage": 76,
+    "delayed_percentage": 24
+  },
+  "Vertex Solutions Pvt Ltd": {
+    "avg_payment_days": 33,
+    "on_time_percentage": 84,
+    "delayed_percentage": 16
+  },
+  "Trident Manufacturing Pvt Ltd": {
+    "avg_payment_days": 59,
+    "on_time_percentage": 60,
+    "delayed_percentage": 40
+  },
+  "Crescent Pharma Pvt Ltd": {
+    "avg_payment_days": 30,
+    "on_time_percentage": 86,
+    "delayed_percentage": 14
+  },
+  "Aurora Paper Mills Pvt Ltd": {
+    "avg_payment_days": 48,
+    "on_time_percentage": 70,
+    "delayed_percentage": 30
+  },
+  "Summit Auto Parts Pvt Ltd": {
+    "avg_payment_days": 42,
+    "on_time_percentage": 75,
+    "delayed_percentage": 25
+  },
+  "Prime Packaging Pvt Ltd": {
+    "avg_payment_days": 31,
+    "on_time_percentage": 83,
+    "delayed_percentage": 17
+  },
+  "Omega Electronics Pvt Ltd": {
+    "avg_payment_days": 55,
+    "on_time_percentage": 59,
+    "delayed_percentage": 41
+  },
+  "Pioneer Agro Pvt Ltd": {
+    "avg_payment_days": 46,
+    "on_time_percentage": 71,
+    "delayed_percentage": 29
+  },
+  "Harbour Construction Pvt Ltd": {
+    "avg_payment_days": 62,
+    "on_time_percentage": 54,
+    "delayed_percentage": 46
+  },
+  "Beacon Plastics Pvt Ltd": {
+    "avg_payment_days": 39,
+    "on_time_percentage": 79,
+    "delayed_percentage": 21
+  },
+  "Quartz Ceramics Pvt Ltd": {
+    "avg_payment_days": 50,
+    "on_time_percentage": 66,
+    "delayed_percentage": 34
+  },
+  "Atlas Bearings Pvt Ltd": {
+    "avg_payment_days": 35,
+    "on_time_percentage": 80,
+    "delayed_percentage": 20
+  },
+  "Lumen Solar Pvt Ltd": {
+    "avg_payment_days": 29,
+    "on_time_percentage": 87,
+    "delayed_percentage": 13
+  },
+  "Maple Furniture Pvt Ltd": {
+    "avg_payment_days": 44,
+    "on_time_percentage": 73,
+    "delayed_percentage": 27
+  },
+  "Brookstone Retail Pvt Ltd": {
+    "avg_payment_days": 37,
+    "on_time_percentage": 81,
+    "delayed_percentage": 19
+  },
+  "Vantage IT Solutions Pvt Ltd": {
+    "avg_payment_days": 27,
+    "on_time_percentage": 90,
+    "delayed_percentage": 10
+  },
+  "Riverside Foods Pvt Ltd": {
+    "avg_payment_days": 49,
+    "on_time_percentage": 69,
+    "delayed_percentage": 31
+  },
+  "Equinox Textiles Pvt Ltd": {
+    "avg_payment_days": 53,
+    "on_time_percentage": 65,
+    "delayed_percentage": 35
+  },
+  "Solace Healthcare Pvt Ltd": {
+    "avg_payment_days": 32,
+    "on_time_percentage": 85,
+    "delayed_percentage": 15
+  }
+}
+
